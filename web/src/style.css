@@ -33,3 +33,19 @@ input { border: 1px solid #8599a3; }
 button { background: #09665b; border: 0; color: white; cursor: pointer; }
 button:disabled { opacity: 0.65; cursor: wait; }
 [role="alert"] { color: #a12020; margin: 0; }
+
+.create-order {
+  border-top: 1px solid #d2e2e5;
+  margin-block: 1.25rem;
+}
+
+select {
+  background: white;
+  border: 1px solid #8599a3;
+  border-radius: 0.5rem;
+  color: inherit;
+  font: inherit;
+  padding: 0.75rem;
+}
+
+.panel { margin-block: 1rem; }

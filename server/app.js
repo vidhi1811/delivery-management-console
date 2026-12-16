@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import express from 'express';
 import jwt from 'jsonwebtoken';
+import { adminOrders } from './orders.js';
 
 const tokenOptions = { issuer: 'delivery-console', audience: 'delivery-console-web' };
 const missingUserHash = bcrypt.hashSync('unused-placeholder', 12);
@@ -57,6 +58,8 @@ export function createApp({ db, jwtSecret }) {
   app.get('/api/me', (request, response) => {
     response.set('Cache-Control', 'no-store').json({ user: request.user });
   });
+
+  app.use('/api', adminOrders(db));
 
   app.use((error, _request, response, _next) => {
     if (error.type === 'entity.parse.failed' || error.type === 'entity.too.large') {

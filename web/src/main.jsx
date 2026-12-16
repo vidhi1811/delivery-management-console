@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { CreateOrder } from './CreateOrder.jsx';
 import './style.css';
 
 function Console() {
@@ -35,6 +36,7 @@ function Console() {
         <>
           <p>Signed in as <strong>{session.user.role === 'admin' ? 'Admin' : 'Rider'}</strong></p>
           <p>{session.user.email}</p>
+          {session.user.role === 'admin' && <CreateOrder token={session.token} />}
           <button type="button" onClick={() => setSession(null)}>Sign out</button>
         </>
       ) : (
