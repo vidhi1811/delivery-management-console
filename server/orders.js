@@ -327,6 +327,27 @@ export function adminOrders(db) {
     response.json({ message: 'Order cancelled successfully.', order });
   });
 
+
+  // Live rider positions and active orders for the admin map
+  router.get('/riders', requireAdmin, async (_request, response) => {
+    const { rows: riders } = await db.query(`
+      SELECT r.id, r.name, r.latitude, r.longitude,
+        COUNT(o.id) FILTER (WHERE o.status IN ('rider_assigned', 'picked_up'))::int AS active_orders,
+        COALESCE(
+          json_agg(json_build_object('id', o.id, 'status', o.status, 'store_name', s.name)
+            ORDER BY o.created_at DESC)
+          FILTER (WHERE o.id IS NOT NULL AND o.status IN ('rider_assigned', 'picked_up')),
+          '[]'::json
+        ) AS orders
+      FROM riders r
+      LEFT JOIN orders o ON o.rider_id = r.id
+      LEFT JOIN stores s ON s.id = o.store_id
+      GROUP BY r.id, r.name, r.latitude, r.longitude
+      ORDER BY r.id
+    `);
+    response.json({ riders });
+  });
+
   return router;
 }
 
