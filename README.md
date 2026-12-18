@@ -27,3 +27,8 @@ Re-running the seed leaves the existing demo data intact.
 Sign in through the deployed frontend with any demo account. The admin can create and accept orders, while riders can mark assigned orders as picked up and delivered. The admin dashboard includes a live rider map.
 
 The session is held in page memory, so refreshing the page signs you out.
+
+
+## Demo Video
+
+[Watch the DispatchIQ demo](https://drive.google.com/file/d/11sZdlyNvyMm3yb3ogF7lMxKYlsfHjgwb/view?usp=sharing)
