@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://dispatchiq-api-t88g.onrender.com/api/:path*"
+    }
+  ]
+}
