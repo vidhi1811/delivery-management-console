@@ -85,7 +85,7 @@ runMovementCheck();
 const server = createApp({
   db,
   jwtSecret: JWT_SECRET
-}).listen(Number(PORT), () => {
+}).listen(Number(PORT), '0.0.0.0', () => {
   console.log(`Delivery API listening on port ${PORT}.`);
 });
 
