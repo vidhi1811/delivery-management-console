@@ -18,10 +18,12 @@ Generate a secret with `node -p "require('node:crypto').randomBytes(32).toString
 and assign it to `JWT_SECRET` in `.env` before starting the API.
 Re-running the seed leaves the existing demo data intact.
 
-| Role | Email | Demo password |
-| --- | --- | --- |
+| **Role** | **Email** | **Demo password** |
+|---|---|---|
 | Admin | admin@delivery.test | DeliveryDemo2026! |
-| Rider 1 | rider1@delivery.test | DeliveryDemo2026! |\n| Rider 2 | rider2@delivery.test | DeliveryDemo2026! |
+| Rider 1 | rider1@delivery.test | DeliveryDemo2026! |
+| Rider 2 | rider2@delivery.test | DeliveryDemo2026! |
 
-Sign in through the deployed frontend with any demo account. The admin can create and accept orders, while riders can mark assigned orders as picked up and delivered. The admin dashboard includes a live rider map.\n\nThe session is held in
-page memory, so refreshing the page signs you out.
+Sign in through the deployed frontend with any demo account. The admin can create and accept orders, while riders can mark assigned orders as picked up and delivered. The admin dashboard includes a live rider map.
+
+The session is held in page memory, so refreshing the page signs you out.
